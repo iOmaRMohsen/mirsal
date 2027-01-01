@@ -2608,7 +2608,6 @@ function prTrayTitle(){const now=Date.now(),T=dayTimes(),ar=S.ui==='ar',d=ms=>{c
   let pk=[...PRS].reverse().find(k=>T[k]<=now),PT=T;if(!pk){PT=dayTimes(new Date(now-864e5));pk='isha'}
   const n=nextPr();return `${prName(pk,PT)} +${d(now-PT[pk])} · ${prName(n.k,n.T)} ${ar?'بعد':'in'} ${d(n.t-now)}`}
 async function paintTray(){if(!D?.tray)return;const wt=WT.trayItems();if(!S.pr.tray&&!wt.length)return;const n=nextPr(),T=dayTimes();
-  if(S.pr.tray&&!trayAsked){trayAsked=1;try{await D.permissions.request(['menu-bar'])}catch(_){}}
   const pr=S.pr.tray?['fajr','sunrise','dhuhr','asr','maghrib','isha'].map(k=>({label:`${prName(k,T)}   ${fmtT(T[k])}`,enabled:false})):[];
   try{await D.tray.set({icon:trayIcon(),title:S.pr.tray?prTrayTitle():'',toolTip:S.pr.tray?t('pPr'):t('wtH'),menu:[...pr,...(pr.length?wt:wt.slice(1)),...(S.ow?[{type:'separator'},{label:('Outlook: '+($('#owSt')?.textContent||'…')).slice(0,90),enabled:false}]:[]),{type:'separator'},{label:t('app'),click:()=>D.window.show()}]})}catch(e){}}
 let prMin=-1;setInterval(()=>{checkPr();const m=Math.floor(Date.now()/60e3);if(m!==prMin){prMin=m;paintPr()}},15e3);
@@ -3277,7 +3276,7 @@ const DL=(()=>{let home='',dir='',ytdlp='',ffdir='',proc=null,last='',files=[],q
   return{show:()=>{}}})();
 
 // Version number, shown under the page. The list of changes is in CHANGELOG.md.
-const APP_VER='1.37';
+const APP_VER='1.38';
 function paintVer(){$('#verBtn').textContent=(S.ui==='ar'?'مرسال ':'Mirsal ')+'v'+APP_VER}
 // Click the version or the Mirsal name: the list of changes, read from CHANGELOG.md
 async function showLog(){const ol=$('#verList');$('#verH').textContent=(S.ui==='ar'?'مرسال ':'Mirsal ')+'v'+APP_VER;
@@ -3348,11 +3347,11 @@ Object.assign(T.en,{owIn:x=>`In Mirsal: ${x}. Add what you want to say, then Wri
 Object.assign(T.ar,{owIn:x=>`اتحط في مرسال: ${x}. اكتب عايز تقول إيه ودوس اكتب.`,owH:'Outlook في Chrome',owL:'حط الإيميل اللي بفتحه في مرسال',owOn:'شغّال: افتح إيميل في Outlook على Chrome.',owJsOff:'في Chrome: View › Developer › Allow JavaScript from Apple Events.',owAuto:'اسمح لمرسال يتحكم في Chrome: إعدادات النظام › الخصوصية والأمان › الأتمتة.',owNoNote:'الإشعارات مقفولة لمرسال',owNeed:'واقف لحد ما تسمح بالوصول الكامل تاني.',owNotOutlook:'مستني: افتح Outlook في Chrome (التاب اللي قدام).',owNoMail:'Outlook مفتوح، بس مش شايف إيميل مفتوح.',owOdd:'Chrome رد بحاجة غريبة:',owSeen:x=>`قريت: ${x}`,owReady:x=>`الرد جاهز: ${x}`,owReadyC:x=>`الرد اتنسخ: ${x}. دوس Reply في Outlook والصق ⌘V.`});
 
 // after an update macOS-style Allows in the app reset: one button asks again and restarts what needs it
-async function reAsk(){if(!D?.permissions)return;let fa='';try{fa=await D.permissions.state('full-access')}catch(e){}
-  let nf='';try{nf=await D.permissions.state('notifications')}catch(e){}
-  const needs=(WT.on||S.ow||S.login);const a=$('#reAsk');if(!((fa==='prompt'&&needs)||(nf==='prompt'&&S.ow))){a.hidden=true;return}a.hidden=false;
-  $('#reYes').onclick=async()=>{let st={};try{st=await D.permissions.request()}catch(e){}a.hidden=true;
-    if(st['full-access']==='granted'||st.notifications==='granted'){try{WT.start()}catch(e){}try{OW.resume()}catch(e){}try{paintTray()}catch(e){}}}}
+// after an update macOS resets the app's permissions: ask once, in one dialog, for everything in use
+async function reAsk(){if(!D?.permissions)return;$('#reAsk').hidden=true;const st=async k=>{try{return await D.permissions.state(k)}catch(e){return''}};
+  const need=((WT.on||S.ow||S.login)&&await st('full-access')==='prompt')||(S.ow&&await st('notifications')==='prompt')||(S.pr.tray&&await st('menu-bar')==='prompt');
+  if(!need)return;let r={};try{r=await D.permissions.request()}catch(e){}
+  if(r['full-access']==='granted'||r.notifications==='granted'){try{WT.start()}catch(e){}try{OW.resume()}catch(e){}}try{paintTray()}catch(e){}}
 Object.assign(T.en,{reAsk:'Mirsal was updated: allow it again to keep the writing tools and Outlook working.',reYes:'Allow'});
 Object.assign(T.ar,{reAsk:'مرسال اتحدّث: اسمحله تاني عشان أدوات الكتابة وOutlook يفضلوا شغالين.',reYes:'اسمح'});
 
