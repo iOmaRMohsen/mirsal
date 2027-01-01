@@ -4,9 +4,9 @@
 
 # Mirsal · مِرسال
 
-**Write emails in your own voice. Arabic & English. On your Mac, inside Claude.**
+**Your everyday Mac companion, inside Claude.**<br>Emails in your own voice · live writing fixes in any app · prayer times · focus timer · video downloads.
 
-**اكتب إيميلاتك بأسلوبك أنت، بالعربي والإنجليزي، على الماك من جوه Claude.**
+**رفيقك اليومي على الماك من جوه Claude:** إيميلات بأسلوبك، وتصحيح الكتابة في أي برنامج، ومواقيت الصلاة، ومؤقت تركيز، وتحميل فيديوهات.
 
 <p>
 <img src="https://img.shields.io/badge/runs%20in-Claude-078DEE?style=flat-square" alt="Runs in Claude">
@@ -27,7 +27,9 @@
 
 ## Why Mirsal
 
-Paste the email you got, say in a few words what you want to answer — typed or by voice — and Mirsal writes it the way **you** would. It learns from emails you wrote before, remembers how you talk to each person, and stays out of the way.
+Mirsal puts the small tools you use all day in one light app: a writer, a proofreader that works in every app, prayer times in the menu bar, a Pomodoro timer and a video downloader.
+
+For email, paste the email you got, say in a few words what you want to answer — typed or by voice — and Mirsal writes it the way **you** would. It learns from emails you wrote before, remembers how you talk to each person, and stays out of the way.
 
 No servers, no API keys, no account to make. Mirsal is a single HTML file that runs as a Claude artifact and uses your own Claude plan.
 
@@ -84,7 +86,9 @@ assets/        logo and screenshots
 
 ## العربية
 
-**مِرسال** بيكتبلك الإيميل بأسلوبك أنت. الصق الإيميل اللي جالك، وقول عايز ترد بإيه في كلمتين، بالكتابة أو بالصوت، ومرسال يكتبه زي ما إنت بتكتب.
+**مِرسال** بيجمعلك الأدوات اللي بتستخدمها طول اليوم في تطبيق واحد خفيف: كتابة إيميلات، وتصحيح الكتابة في أي برنامج، ومواقيت الصلاة، وبومودورو، وتحميل فيديوهات.
+
+في الإيميلات: الصق الإيميل اللي جالك، وقول عايز ترد بإيه في كلمتين، بالكتابة أو بالصوت، ومرسال يكتبه زي ما إنت بتكتب.
 
 ### المميزات
 
