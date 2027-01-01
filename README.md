@@ -49,10 +49,22 @@ No servers, no API keys, no account to make. Mirsal is a single HTML file that r
 | ⬇️ **Video downloader** | Save videos you have the right to keep, with quality choice and playlists. |
 | ⌨️ **Global shortcut** | Open Mirsal from anywhere with **⌥⇧A**. |
 
-<div align="center">
-<img src="assets/prayer.png" width="49%" alt="Prayer times">
-<img src="assets/app-dark.png" width="49%" alt="Dark mode">
-</div>
+## Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/prayer.png" alt="Prayer times"><p align="center"><b>Prayer times</b> · iqama, alarms, Duha, night thirds</p></td>
+<td width="50%"><img src="docs/img/focus.png" alt="Focus timer"><p align="center"><b>Focus timer</b> · Pomodoro with breaks</p></td>
+</tr>
+<tr>
+<td><img src="docs/img/download.png" alt="Video downloader"><p align="center"><b>Video downloads</b> · quality, MP3, playlists</p></td>
+<td><img src="docs/img/settings.png" alt="Settings"><p align="center"><b>Your style</b> · name, sign-off, past emails</p></td>
+</tr>
+<tr>
+<td><img src="docs/img/hero-ar.png" alt="Arabic interface"><p align="center"><b>العربية</b> · the whole app, right-to-left</p></td>
+<td><img src="docs/img/dark.png" alt="Dark mode"><p align="center"><b>Dark mode</b> · follows your Mac</p></td>
+</tr>
+</table>
 
 ## Install
 
