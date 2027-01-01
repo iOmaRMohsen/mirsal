@@ -15,7 +15,7 @@
 <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="MIT">
 </p>
 
-<b><a href="https://OWNER.github.io/mirsal/">Website</a></b> · <a href="#install">Install</a> · <a href="#features">Features</a> · <a href="#العربية">العربية</a>
+<b><a href="https://iomarmohsen.github.io/mirsal/">Website</a></b> · <a href="#install">Install</a> · <a href="#features">Features</a> · <a href="#العربية">العربية</a>
 
 <br><br>
 
