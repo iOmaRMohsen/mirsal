@@ -1,5 +1,6 @@
 # Mirsal changelog
 
+- v1.39: Screenshot editor: crop, arrows, boxes, text, steps, highlight, blur, pen and a background
 - v1.38: After an update, one permission dialog instead of several
 - v1.37: No personal name in the code, ready to share
 - v1.36: Fix an error on start; Outlook check runs only while Chrome is in front; login item checked and repaired

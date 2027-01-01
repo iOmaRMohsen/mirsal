@@ -520,6 +520,40 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 [data-i=pplHint],[data-i=prNote],[data-i=emptyP],#hkHint,.wtTog small{display:none}
 .lgAsk{position:fixed;inset-inline:0;margin:auto;bottom:18px;width:max-content;max-width:94vw;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 36px rgb(13 60 120/.18);z-index:40;font-size:14px}
 .lgAsk[hidden]{display:none}
+
+/* screenshot editor */
+dialog.se{width:min(1240px,96vw);height:min(860px,92dvh);max-width:none;max-height:none;padding:0;overflow:hidden}
+html.inapp dialog.se{height:calc(100dvh - 64px)}
+.se[open]{display:grid;grid-template-rows:auto 1fr auto}
+.seTop{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.seTools{display:flex;gap:2px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seTools button,.seIcon{width:36px;height:34px;min-height:0;padding:0;border-radius:9px;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.seTools button:hover,.seIcon:hover{background:var(--accSoft)}
+.seTools button[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 4px 12px -4px #078dee99}
+.seTools svg,.seIcon svg{width:18px;height:18px}
+.seCols{display:flex;gap:6px;margin-inline-start:6px}
+.seCols button{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line2);cursor:pointer}
+.seCols button[aria-pressed=true]{box-shadow:0 0 0 2px var(--acc)}
+.seTop .sp{flex:1}
+.seBody{display:grid;grid-template-columns:250px 1fr;min-height:0}
+.seSide{border-inline-end:1px solid var(--line);padding:16px;overflow:auto;display:grid;gap:16px;align-content:start}
+.seSide h4{font-size:12px;font-weight:600;color:var(--mut);margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.seBgs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seBgs button{aspect-ratio:1;min-height:0;padding:0;border-radius:12px;border:2px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px #0001}
+.seBgs button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--accSoft)}
+.seBgs .none{background:repeating-conic-gradient(var(--line) 0 25%,var(--panel) 0 50%) 0 0/12px 12px}
+.seRow{display:grid;gap:6px}.seRow label{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2,var(--ink))}
+.seRow label span{color:var(--mut);font-variant-numeric:tabular-nums}
+.seRow input[type=range]{width:100%;accent-color:var(--acc)}
+.seRatio{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.seRatio button{min-height:0;padding:6px 0;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+.seRatio button[aria-pressed=true]{border-color:var(--acc);color:var(--accText);background:var(--accSoft)}
+.seStage{position:relative;overflow:hidden;min-height:0;min-width:0;background:repeating-conic-gradient(var(--field) 0 25%,var(--panel) 0 50%) 0 0/20px 20px}
+.seStage canvas{position:absolute;inset:0;margin:auto;max-width:calc(100% - 56px);max-height:calc(100% - 56px);display:block;cursor:crosshair;touch-action:none}
+.seTxt{position:absolute;min-width:60px;border:1px dashed var(--acc);background:#fff8;outline:0;padding:2px 4px;font:600 16px "Readex Pro",sans-serif;border-radius:4px}
+.seFoot{display:flex;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.seFoot .sp{flex:1}.seFoot small{color:var(--mut)}
+@media (max-width:760px){.seBody{grid-template-columns:1fr;grid-template-rows:1fr auto}.seSide{order:2;border:0;border-top:1px solid var(--line);max-height:34dvh}}
 </style>
 </head>
 <body>
@@ -614,6 +648,29 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     </div>
   </section>
 </main>
+<dialog class="se" id="seDlg" aria-labelledby="seH">
+  <div class="seTop"><h2 id="seH" class="vh" data-i="seH">Edit screenshot</h2>
+    <div class="seTools" role="toolbar"><button type="button" data-t="crop" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></svg></button><button type="button" data-t="arrow" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M9 5h10v10"/></svg></button><button type="button" data-t="rect" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/></svg></button><button type="button" data-t="text" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button><button type="button" data-t="num" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M11 9l2-1v8"/></svg></button><button type="button" data-t="hl" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16l9-9 3 3-9 9H7z"/></svg></button><button type="button" data-t="blur" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/><rect x="14" y="4" width="6" height="6" opacity=".4"/><rect x="4" y="14" width="6" height="6" opacity=".4"/></svg></button><button type="button" data-t="pen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div>
+    <div class="seCols" id="seCols"></div>
+    <button type="button" class="seIcon" id="seUndo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <span class="sp"></span>
+    <button type="button" class="seIcon" id="seX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="seBody">
+    <div class="seSide">
+      <div><h4 data-i="seBg">Background</h4><div class="seBgs" id="seBgs"></div></div>
+      <div class="seRow"><label><b data-i="sePad">Padding</b><span id="sePadV"></span></label><input type="range" id="sePad" min="0" max="160"></div>
+      <div class="seRow"><label><b data-i="seRad">Corners</b><span id="seRadV"></span></label><input type="range" id="seRad" min="0" max="60"></div>
+      <div class="seRow"><label><b data-i="seSh">Shadow</b><span id="seShV"></span></label><input type="range" id="seSh" min="0" max="100"></div>
+      <div class="seRow"><b style="font-size:13px" data-i="seRat">Ratio</b><div class="seRatio" id="seRatio"><button type="button" data-r="0" data-i="seAuto">Auto</button><button type="button" data-r="1.7778">16:9</button><button type="button" data-r="1.3333">4:3</button><button type="button" data-r="1">1:1</button></div></div>
+    </div>
+    <div class="seStage" id="seStage"><canvas id="seCv"></canvas></div>
+  </div>
+  <div class="seFoot"><small id="seSz"></small><span class="sp"></span>
+    <button type="button" class="ghost" id="seSave" data-i="seSave">Save</button>
+    <button type="button" class="ghost" id="seCopy" data-i="seCopy">Copy</button>
+    <button type="button" class="pri" id="seDone" data-i="seDone">Done</button></div>
+</dialog>
 <div id="reAsk" class="lgAsk" hidden><span data-i="reAsk">Mirsal was updated: allow it again to keep the writing tools and Outlook working.</span><button type="button" class="pri" id="reYes" data-i="reYes">Allow</button></div>
 <div id="lgAsk" class="lgAsk" hidden><span data-i="lgAsk">Open Mirsal automatically when your Mac starts?</span><button type="button" class="pri" id="lgYes" data-i="lgYes">Yes</button><button type="button" class="ghost" id="lgNo" data-i="lgNo">Not now</button></div>
 <footer class="ver"><button type="button" id="verBtn" class="ghost"></button></footer>
@@ -2024,7 +2081,7 @@ fields.forEach(f=>{$('#'+f).value=dr[f]||'';$('#'+f).addEventListener('input',()
 // images
 let images=[];const drop=$('#drop'),fileIn=$('#file');
 const renderImgs=()=>{drop.querySelectorAll('.thumb').forEach(n=>n.remove());drop.querySelector('.ic').style.display=images.length?'none':'';$('#dropHint').style.display=images.length?'none':'';
-  images.forEach((im,i)=>{const w=document.createElement('div');w.className='thumb';const img=document.createElement('img');img.src=im.url;img.alt='';const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Remove');x.onclick=e=>{e.stopPropagation();URL.revokeObjectURL(im.url);images.splice(i,1);renderImgs()};w.append(img,x);drop.append(w)})};
+  images.forEach((im,i)=>{const w=document.createElement('div');w.className='thumb';const img=document.createElement('img');img.src=im.url;img.alt='';const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Remove');x.onclick=e=>{e.stopPropagation();URL.revokeObjectURL(im.url);images.splice(i,1);renderImgs()};img.title=t('seEdit');img.style.cursor='zoom-in';img.onclick=e=>{e.stopPropagation();SE.open(i)};w.append(img,x);drop.append(w)})};
 const addFiles=fs=>{let n=0;for(const f of fs){if(f&&f.type.startsWith('image/')&&images.length<4){images.push({blob:f,url:URL.createObjectURL(f)});n++}}renderImgs();return n};
 drop.onclick=()=>fileIn.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileIn.click()}};
 fileIn.onchange=()=>{addFiles(fileIn.files);fileIn.value=''};
@@ -2152,7 +2209,7 @@ async function capture(){if(capturing)return;capturing=true;
     const txt=await grabSelection();
     if(txt){const w=$('#want');w.value=(w.value.trim()?w.value.trim()+'\n\n':'')+txt;w.dispatchEvent(new Event('input'));notify(t('capText'));return}
     const img=await grabScreen();
-    if(img){addFiles([img]);notify(t('capShot',images.length))}else toast(t('capNone'))
+    if(img){if(addFiles([img])){D.window.show().catch(()=>{});SE.open(images.length-1)}notify(t('capShot',images.length))}else toast(t('capNone'))
   }catch(e){notify(t('capFail')+': '+String(e?.message||e).slice(0,80))}finally{capturing=false}}
 async function genGlobal(){if(busy)return;
   if(!$('#mail').value.trim()&&!images.length&&!$('#want').value.trim()){notify(t('genEmpty'));summon();return}
@@ -3276,7 +3333,7 @@ const DL=(()=>{let home='',dir='',ytdlp='',ffdir='',proc=null,last='',files=[],q
   return{show:()=>{}}})();
 
 // Version number, shown under the page. The list of changes is in CHANGELOG.md.
-const APP_VER='1.38';
+const APP_VER='1.39';
 function paintVer(){$('#verBtn').textContent=(S.ui==='ar'?'مرسال ':'Mirsal ')+'v'+APP_VER}
 // Click the version or the Mirsal name: the list of changes, read from CHANGELOG.md
 async function showLog(){const ol=$('#verList');$('#verH').textContent=(S.ui==='ar'?'مرسال ':'Mirsal ')+'v'+APP_VER;
@@ -3347,6 +3404,87 @@ Object.assign(T.en,{owIn:x=>`In Mirsal: ${x}. Add what you want to say, then Wri
 Object.assign(T.ar,{owIn:x=>`اتحط في مرسال: ${x}. اكتب عايز تقول إيه ودوس اكتب.`,owH:'Outlook في Chrome',owL:'حط الإيميل اللي بفتحه في مرسال',owOn:'شغّال: افتح إيميل في Outlook على Chrome.',owJsOff:'في Chrome: View › Developer › Allow JavaScript from Apple Events.',owAuto:'اسمح لمرسال يتحكم في Chrome: إعدادات النظام › الخصوصية والأمان › الأتمتة.',owNoNote:'الإشعارات مقفولة لمرسال',owNeed:'واقف لحد ما تسمح بالوصول الكامل تاني.',owNotOutlook:'مستني: افتح Outlook في Chrome (التاب اللي قدام).',owNoMail:'Outlook مفتوح، بس مش شايف إيميل مفتوح.',owOdd:'Chrome رد بحاجة غريبة:',owSeen:x=>`قريت: ${x}`,owReady:x=>`الرد جاهز: ${x}`,owReadyC:x=>`الرد اتنسخ: ${x}. دوس Reply في Outlook والصق ⌘V.`});
 
 // after an update macOS-style Allows in the app reset: one button asks again and restarts what needs it
+// screenshot editor: crop, arrows, boxes, text, steps, highlight, blur, pen, and a background behind the shot. Plain canvas, runs only while open.
+const SE=(()=>{const dlg=$('#seDlg'),cv=$('#seCv'),cx=cv.getContext('2d'),stage=$('#seStage');
+  const COLS=['#ff3b30','#ff9f0a','#ffd60a','#34c759','#078dee','#111827','#ffffff'];
+  const BGS=[null,['#43b4ff','#078dee','#0449a0'],['#a1c4fd','#c2e9fb'],['#667eea','#764ba2'],['#ff9a9e','#fecfef'],['#f6d365','#fda085'],['#84fab0','#8fd3f4'],['#fbc2eb','#a6c1ee'],['#f093fb','#f5576c'],['#0f2027','#203a43','#2c5364'],['#e0eafc','#cfdef3'],['#ffffff'],['#111827']];
+  S.se=Object.assign({bg:1,pad:60,rad:16,sh:40,r:0,c:'#ff3b30',tool:'arrow'},S.se);
+  let idx=-1,base=null,annos=[],cur=null,drag=null,lay=null,hist=[];
+  const K=()=>Math.max(base.width,base.height)/1000,LW=()=>Math.max(2,4*K());
+  const can=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+  const rr=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)};
+  function bgFill(c,W,H){const g=BGS[S.se.bg];if(!g)return;if(g.length===1){c.fillStyle=g[0];c.fillRect(0,0,W,H);return}
+    const L=c.createLinearGradient(0,0,W,H);g.forEach((x,i)=>L.addColorStop(i/(g.length-1),x));c.fillStyle=L;c.fillRect(0,0,W,H);
+    const R=c.createRadialGradient(W*.2,H*.15,0,W*.2,H*.15,Math.max(W,H)*.7);R.addColorStop(0,'#ffffff55');R.addColorStop(1,'#ffffff00');c.fillStyle=R;c.fillRect(0,0,W,H)}
+  function layout(){const w=base.width,h=base.height,k=K(),p=BGS[S.se.bg]||S.se.pad?Math.round(S.se.pad*k*1.6):0;let W=w+2*p,H=h+2*p;
+    if(S.se.r&&p){const r=+S.se.r;if(W/H<r)W=Math.round(H*r);else H=Math.round(W/r)}
+    return{W,H,ox:Math.round((W-w)/2),oy:Math.round((H-h)/2),rad:S.se.rad*k*1.4,p}}
+  function drawA(c,a){c.save();c.strokeStyle=c.fillStyle=a.c;c.lineWidth=a.w;c.lineCap=c.lineJoin='round';
+    if(a.t==='rect'){rr(c,a.x,a.y,a.W,a.H,a.w*1.5);c.stroke()}
+    else if(a.t==='hl'){c.globalAlpha=.38;c.fillRect(a.x,a.y,a.W,a.H)}
+    else if(a.t==='blur'){const x=Math.round(Math.min(a.x,a.x+a.W)),y=Math.round(Math.min(a.y,a.y+a.H)),W=Math.round(Math.abs(a.W)),H=Math.round(Math.abs(a.H));if(W>2&&H>2){const q=Math.max(6,Math.round(12*K())),t=can(Math.max(1,W/q|0),Math.max(1,H/q|0));t.getContext('2d').drawImage(base,x,y,W,H,0,0,t.width,t.height);c.imageSmoothingEnabled=false;c.drawImage(t,x,y,W,H)}else{c.setLineDash([6,4]);c.strokeRect(a.x,a.y,a.W,a.H)}}
+    else if(a.t==='arrow'){const dx=a.x2-a.x1,dy=a.y2-a.y1,L=Math.hypot(dx,dy);if(L>2){const ang=Math.atan2(dy,dx),hd=Math.min(L*.45,a.w*5);c.beginPath();c.moveTo(a.x1,a.y1);c.lineTo(a.x2-Math.cos(ang)*hd*.6,a.y2-Math.sin(ang)*hd*.6);c.stroke();c.beginPath();c.moveTo(a.x2,a.y2);c.lineTo(a.x2-hd*Math.cos(ang-.45),a.y2-hd*Math.sin(ang-.45));c.lineTo(a.x2-hd*Math.cos(ang+.45),a.y2-hd*Math.sin(ang+.45));c.closePath();c.fill()}}
+    else if(a.t==='pen'){c.beginPath();a.pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}
+    else if(a.t==='num'){const r=a.w*3.4;c.beginPath();c.arc(a.x,a.y,r,0,7);c.fill();c.fillStyle=a.c==='#ffffff'||a.c==='#ffd60a'?'#111827':'#fff';c.font=`700 ${r*1.15}px "Readex Pro",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(a.n,a.x,a.y+r*.06)}
+    else if(a.t==='text'){c.font=`600 ${a.w*7}px "Readex Pro",sans-serif`;c.textBaseline='top';c.lineWidth=a.w*1.4;c.strokeStyle=a.c==='#ffffff'?'#111827':'#fff';c.strokeText(a.s,a.x,a.y);c.fillText(a.s,a.x,a.y)}
+    else if(a.t==='crop'){c.fillStyle='#0008';c.fillRect(0,0,base.width,base.height);c.clearRect(Math.min(a.x,a.x+a.W),Math.min(a.y,a.y+a.H),Math.abs(a.W),Math.abs(a.H));c.strokeStyle='#fff';c.lineWidth=2*K();c.setLineDash([8*K(),6*K()]);c.strokeRect(a.x,a.y,a.W,a.H)}
+    c.restore()}
+  function render(c,L){const{W,H,ox,oy,rad}=L;bgFill(c,W,H);
+    if(S.se.sh&&(BGS[S.se.bg]||S.se.pad)){c.save();c.shadowColor=`rgba(8,20,40,${.18+S.se.sh/300})`;c.shadowBlur=S.se.sh*K()*1.2;c.shadowOffsetY=S.se.sh*K()*.35;c.fillStyle='#fff';rr(c,ox,oy,base.width,base.height,rad);c.fill();c.restore()}
+    c.save();rr(c,ox,oy,base.width,base.height,rad);c.clip();c.translate(ox,oy);c.drawImage(base,0,0);annos.forEach(a=>drawA(c,a));if(cur)drawA(c,cur);c.restore()}
+  function paint(){lay=layout();if(cv.width!==lay.W||cv.height!==lay.H){cv.width=lay.W;cv.height=lay.H}else cx.clearRect(0,0,lay.W,lay.H);render(cx,lay);$('#seSz').textContent=`${lay.W} × ${lay.H}`}
+  const pt=e=>{const b=cv.getBoundingClientRect(),sx=cv.width/b.width;return[(e.clientX-b.left)*sx-lay.ox,(e.clientY-b.top)*sx-lay.oy]};
+  const push=()=>{hist.push({base,annos:annos.slice()});if(hist.length>30)hist.shift()};
+  function textAt(x,y){const b=cv.getBoundingClientRect(),st=stage.getBoundingClientRect(),sc=b.width/cv.width,inp=document.createElement('input');inp.className='seTxt';inp.dir='auto';
+    inp.style.left=(b.left-st.left+(x+lay.ox)*sc)+'px';inp.style.top=(b.top-st.top+(y+lay.oy)*sc)+'px';inp.style.color=S.se.c;stage.append(inp);inp.focus();setTimeout(()=>inp.focus(),30);
+    let done=false;const fin=ok=>{if(done)return;done=true;const v=inp.value.trim();inp.remove();if(ok&&v){push();annos.push({t:'text',x,y,s:v,c:S.se.c,w:LW()});paint()}};
+    inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')fin(true);if(e.key==='Escape'){e.preventDefault();fin(false)}};inp.onblur=()=>fin(true)}
+  cv.onpointerdown=e=>{if(!base)return;const[x,y]=pt(e),t=S.se.tool,c=S.se.c,w=LW();
+    if(t==='text')return;
+    if(t==='num'){push();annos.push({t:'num',x,y,n:annos.filter(a=>a.t==='num').length+1,c,w});paint();return}
+    cv.setPointerCapture(e.pointerId);drag=[x,y];
+    cur=t==='arrow'?{t,x1:x,y1:y,x2:x,y2:y,c,w}:t==='pen'?{t,pts:[[x,y]],c,w}:{t,x,y,W:0,H:0,c:t==='hl'?(c==='#ff3b30'?'#ffd60a':c):c,w}};
+  cv.onclick=e=>{if(base&&S.se.tool==='text'&&!stage.querySelector('.seTxt')){const[x,y]=pt(e);textAt(x,y)}};
+  cv.onpointermove=e=>{if(!drag||!cur)return;const[x,y]=pt(e);
+    if(cur.t==='arrow'){cur.x2=x;cur.y2=y}else if(cur.t==='pen')cur.pts.push([x,y]);else{cur.W=x-drag[0];cur.H=y-drag[1]}
+    requestAnimationFrame(paint)};
+  cv.onpointerup=()=>{if(!cur){drag=null;return}const a=cur;cur=null;drag=null;
+    if(a.t==='crop'){const x=Math.max(0,Math.round(Math.min(a.x,a.x+a.W))),y=Math.max(0,Math.round(Math.min(a.y,a.y+a.H))),W=Math.min(base.width-x,Math.round(Math.abs(a.W))),H=Math.min(base.height-y,Math.round(Math.abs(a.H)));
+      if(W>8&&H>8){push();const f=can(base.width,base.height),fc=f.getContext('2d');fc.drawImage(base,0,0);annos.forEach(b=>drawA(fc,b));const n=can(W,H);n.getContext('2d').drawImage(f,x,y,W,H,0,0,W,H);base=n;annos=[];setTool('arrow')}}
+    else if(a.t==='pen'?a.pts.length>1:a.t==='arrow'?Math.hypot(a.x2-a.x1,a.y2-a.y1)>4:Math.abs(a.W)>4&&Math.abs(a.H)>4){push();annos.push(a)}
+    paint()};
+  const undo=()=>{const h=hist.pop();if(!h)return;base=h.base;annos=h.annos;paint()};
+  function setTool(k){S.se.tool=k;dlg.querySelectorAll('.seTools button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k))}
+  dlg.querySelectorAll('.seTools button').forEach(b=>b.onclick=()=>{setTool(b.dataset.t);save()});
+  $('#seCols').innerHTML=COLS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('');
+  const paintCols=()=>$('#seCols').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.se.c));
+  $('#seCols').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.se.c=b.dataset.c;paintCols();save()};
+  $('#seBgs').innerHTML=BGS.map((g,i)=>`<button type="button" data-b="${i}" class="${g?'':'none'}" style="${g?`background:${g.length>1?`linear-gradient(135deg,${g.join(',')})`:g[0]}`:''}"></button>`).join('');
+  $('#seBgs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.se.bg=+b.dataset.b;if(S.se.bg&&!S.se.pad)S.se.pad=60;sync();paint();save()};
+  $('#seRatio').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.se.r=+b.dataset.r;sync();paint();save()};
+  [['sePad','pad'],['seRad','rad'],['seSh','sh']].forEach(([id,k])=>{$('#'+id).oninput=e=>{S.se[k]=+e.target.value;$('#'+id+'V').textContent=S.se[k];requestAnimationFrame(paint)};$('#'+id).onchange=save});
+  function sync(){$('#seBgs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===S.se.bg));$('#seRatio').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===+S.se.r));
+    [['sePad','pad'],['seRad','rad'],['seSh','sh']].forEach(([id,k])=>{$('#'+id).value=S.se[k];$('#'+id+'V').textContent=S.se[k]});paintCols();setTool(S.se.tool)}
+  const blob=()=>{const L=layout(),c=can(L.W,L.H);render(c.getContext('2d'),L);return new Promise(r=>c.toBlob(r,'image/png'))};
+  const b64=async b=>{const u=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+  $('#seUndo').onclick=undo;$('#seX').onclick=()=>dlg.close();
+  dlg.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}});
+  $('#seDone').onclick=async()=>{const b=await blob();if(idx>=0&&images[idx]){URL.revokeObjectURL(images[idx].url);images[idx]={blob:b,url:URL.createObjectURL(b)};renderImgs()}dlg.close()};
+  $('#seCopy').onclick=async()=>{const b=await blob();
+    try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast(t('seCopied'));return}catch(e){}
+    try{if(plat==='darwin'&&D?.childProcess){const f=await tmpFile('png');await D.fs.writeFile(f,await b64(b),'base64');const r=await D.childProcess.exec(`/usr/bin/osascript -e 'set the clipboard to (read (POSIX file "${f}") as «class PNGf»)'`,MENV);D.fs.rm(f).catch(()=>{});if(!r.code){toast(t('seCopied'));return}}}catch(e){}
+    toast(t('copyFail'))};
+  $('#seSave').onclick=async()=>{const b=await blob(),d=new Date(),nm=`Mirsal ${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}.${String(d.getMinutes()).padStart(2,'0')}.${String(d.getSeconds()).padStart(2,'0')}.png`;
+    try{if(D?.fs&&D?.os){const f=`${await D.os.homedir()}/Downloads/${nm}`;await D.fs.writeFile(f,await b64(b),'base64');toast(t('seSaved'));return}}catch(e){}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+  async function open(i){const im=images[i];if(!im)return;idx=i;const bm=await createImageBitmap(im.blob);base=can(bm.width,bm.height);base.getContext('2d').drawImage(bm,0,0);bm.close?.();
+    annos=[];hist=[];cur=null;sync();
+    const tips={crop:'seCrop',arrow:'seArrow',rect:'seRect',text:'seText',num:'seNum',hl:'seHl',blur:'seBlur',pen:'sePen'};dlg.querySelectorAll('.seTools button').forEach(b=>{b.title=b.ariaLabel=t(tips[b.dataset.t])});$('#seUndo').title=$('#seUndo').ariaLabel=t('seUndo');
+    paint();if(!dlg.open)dlg.showModal()}
+  dlg.addEventListener('close',()=>{base=null;annos=[];hist=[];cv.width=cv.height=1});
+  return{open}})();
+Object.assign(T.en,{seH:'Edit screenshot',seBg:'Background',sePad:'Padding',seRad:'Corners',seSh:'Shadow',seRat:'Ratio',seAuto:'Auto',seSave:'Save',seCopy:'Copy',seDone:'Done',seCopied:'Image copied',seSaved:'Saved to Downloads',seEdit:'Edit',seCrop:'Crop',seArrow:'Arrow',seRect:'Box',seText:'Text',seNum:'Step number',seHl:'Highlight',seBlur:'Blur',sePen:'Pen',seUndo:'Undo (⌘Z)'});
+Object.assign(T.ar,{seH:'تعديل السكرين شوت',seBg:'الخلفية',sePad:'المسافة',seRad:'الحواف',seSh:'الظل',seRat:'المقاس',seAuto:'تلقائي',seSave:'احفظ',seCopy:'انسخ',seDone:'تم',seCopied:'الصورة اتنسخت',seSaved:'اتحفظت في Downloads',seEdit:'عدّل',seCrop:'قص',seArrow:'سهم',seRect:'مربع',seText:'نص',seNum:'رقم خطوة',seHl:'هايلايت',seBlur:'تغبيش',sePen:'قلم',seUndo:'تراجع (⌘Z)'});
 // after an update macOS resets the app's permissions: ask once, in one dialog, for everything in use
 async function reAsk(){if(!D?.permissions)return;$('#reAsk').hidden=true;const st=async k=>{try{return await D.permissions.state(k)}catch(e){return''}};
   const need=((WT.on||S.ow||S.login)&&await st('full-access')==='prompt')||(S.ow&&await st('notifications')==='prompt')||(S.pr.tray&&await st('menu-bar')==='prompt');
