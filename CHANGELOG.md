@@ -6,7 +6,7 @@
 - v1.36: Fix an error on start; Outlook check runs only while Chrome is in front; login item checked and repaired
 - v1.35: Open Mirsal with ⌥⇧A (left hand); more shortcut choices
 - v1.34: Outlook: the opened email goes into Mirsal; you add what to say and press Write
-- v1.33: Never treats you as the recipient; "short" means 1–3 sentences; drafts signed "Wadah" removed from learned emails
+- v1.33: Never treats you as the recipient; "short" means 1–3 sentences; wrongly signed drafts removed from learned emails
 - v1.32: Knows your name (Settings › Your name); shorter replies that follow the thread
 - v1.31: Outlook: asks for notifications; Dock badge when a reply is ready
 - v1.30: Writing tools skip names; spelling card hides by itself; Outlook reads replies; Outlook status in the menu bar
