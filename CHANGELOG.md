@@ -1,0 +1,40 @@
+# Mirsal changelog
+
+- v1.37: No personal name in the code, ready to share
+- v1.36: Fix an error on start; Outlook check runs only while Chrome is in front; login item checked and repaired
+- v1.35: Open Mirsal with ⌥⇧A (left hand); more shortcut choices
+- v1.34: Outlook: the opened email goes into Mirsal; you add what to say and press Write
+- v1.33: Never treats you as the recipient; "short" means 1–3 sentences; drafts signed "Wadah" removed from learned emails
+- v1.32: Knows your name (Settings › Your name); shorter replies that follow the thread
+- v1.31: Outlook: asks for notifications; Dock badge when a reply is ready
+- v1.30: Writing tools skip names; spelling card hides by itself; Outlook reads replies; Outlook status in the menu bar
+- v1.29: Outlook: shows the exact error from Chrome
+- v1.28: Outlook: runs the Chrome script from a file
+- v1.27: After an update, one Allow button restarts the writing tools and Outlook
+- v1.26: Outlook: reads more Outlook layouts and says what it sees
+- v1.25: Menu bar: time since the last prayer and time to the next
+- v1.24: Outlook in Chrome: opening an email prepares and copies a reply
+- v1.23: Mac app: page scrollbar no longer runs under the window buttons
+- v1.22: Open at login (asks once; Settings option)
+- v1.21: Mac app: windows no longer cover the red/yellow/green buttons
+- v1.20: New logo; prayer in the menu bar (countdown, or time since the adhan)
+- v1.19: Change list: wording
+- v1.18: Change list opens from the version number or the Mirsal name
+- v1.17: Version number only under the page; this list moved here
+- v1.16: Less text across the app
+- v1.15: Download window: shorter options
+- v1.14: Download window: two notes removed
+- v1.13: Version number under the page
+- v1.12: Focus timer in Mirsal's own look
+- v1.11: Downloader: pick the quality, whole playlists
+- v1.10: Mac app: buttons work again (window drag strip, reload loop)
+- v1.9: Video downloader (YouTube, Facebook, X, LinkedIn…)
+- v1.8: Writing tools in every app
+- v1.7: Number fields with − / + buttons
+- v1.6: One button to switch the interface language
+- v1.5: Stand-up reminder every 30 minutes
+- v1.4: Focus timer (Pomodoro)
+- v1.3: Prayer board: time to the next prayer, iqama and rak'ah
+- v1.2: Riyadh prayer times with adhan and iqama alerts
+- v1.1: History, people memory, voice input and shortcuts
+- v1.0: Email replies in your own voice
