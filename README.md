@@ -114,5 +114,5 @@ assets/        logo and screenshots
 ---
 
 <div align="center">
-<sub>Made with Claude · MIT License</sub>
+<sub>Made by <a href="https://omarmohsen.com">Omar Mohsen</a> with Claude · MIT License</sub>
 </div>
