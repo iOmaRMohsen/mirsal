@@ -2196,8 +2196,12 @@ async function grabSelection(){
     if(now.trim()&&now!==prev){await D.childProcess.exec('/usr/bin/pbcopy',{...MENV,input:prev}).catch(()=>{});return now.trim()}return''}
   const r=await ps(`[Console]::OutputEncoding=[Text.Encoding]::UTF8;Add-Type -AssemblyName System.Windows.Forms;$p=Get-Clipboard -Raw;Start-Sleep -Milliseconds 350;[System.Windows.Forms.SendKeys]::SendWait('^c');Start-Sleep -Milliseconds 300;$n=Get-Clipboard -Raw;if($n -and $n -ne $p){if($p){Set-Clipboard -Value $p};[Console]::Out.Write($n)}`);
   return (r.stdout||'').trim()}
-async function grabScreen(){const f=await tmpFile('png');
-  let why='';if(plat==='darwin'){const r=await D.childProcess.exec(`/usr/sbin/screencapture -i -x '${f}'`,{...MENV,timeout:180000});why=(r.stderr||'').trim()}
+async function grabScreen(){let f=await tmpFile('png');
+  let why='';if(plat==='darwin'){
+    // the user's normal environment (HOME, TMPDIR) and a folder Mirsal owns; a stripped environment made screencapture quit without saving
+    try{const d=`${await D.os.homedir()}/Library/Application Support/Mirsal helper`;await D.fs.mkdir(d,{recursive:true});f=`${d}/shot-${Date.now()}.png`}catch(e){}
+    const t0=Date.now(),r=await D.childProcess.exec(`/usr/sbin/screencapture -i -x "${f}"`,{timeout:180000});
+    why=(r.stderr||'').trim()||(r.code&&Date.now()-t0<1500?`screencapture exit ${r.code}`:'')}
   else await ps(`Add-Type -AssemblyName System.Windows.Forms;Add-Type -AssemblyName System.Drawing;[System.Windows.Forms.Clipboard]::Clear();Start-Process 'ms-screenclip:';for($i=0;$i -lt 600;$i++){Start-Sleep -Milliseconds 250;$img=[System.Windows.Forms.Clipboard]::GetImage();if($img){$img.Save('${f}',[System.Drawing.Imaging.ImageFormat]::Png);break}}`,170000);
   if(!(await D.fs.exists(f))){if(why)throw new Error(why);return null}
   const b64=await D.fs.readFile(f,'base64');D.fs.rm(f).catch(()=>{});
@@ -3341,7 +3345,7 @@ const DL=(()=>{let home='',dir='',ytdlp='',ffdir='',proc=null,last='',files=[],q
   return{show:()=>{}}})();
 
 // Version number, shown under the page. The list of changes is in CHANGELOG.md.
-const APP_VER='1.42';
+const APP_VER='1.43';
 function paintVer(){$('#verBtn').textContent=(S.ui==='ar'?'مرسال ':'Mirsal ')+'v'+APP_VER}
 // Click the version or the Mirsal name: the list of changes, read from CHANGELOG.md
 async function showLog(){const ol=$('#verList');$('#verH').textContent=(S.ui==='ar'?'مرسال ':'Mirsal ')+'v'+APP_VER;

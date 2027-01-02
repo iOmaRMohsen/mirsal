@@ -1,5 +1,6 @@
 # Mirsal changelog
 
+- v1.43: Screenshot fix: capture runs in your normal session and saves to Mirsal's own folder
 - v1.42: Screenshot button in the top bar; ⌥⇧X grabs part of the screen and opens the editor; Copy copies and closes
 - v1.41: Screenshot shortcut is now ⌥⇧X
 - v1.40: Screenshot shortcut is now ⌥⇧S
