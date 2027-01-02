@@ -1,5 +1,6 @@
 # Mirsal changelog
 
+- v1.46: Screenshots use the Mac's own area capture through the writing-tools helper, no Screen Recording needed
 - v1.45: Screenshot permission: shows Mirsal in Finder to add to Screen Recording
 - v1.44: If macOS blocks screenshots, Mirsal opens the Screen Recording setting
 - v1.43: Screenshot fix: capture runs in your normal session and saves to Mirsal's own folder

@@ -887,6 +887,7 @@ if CommandLine.arguments.contains("--trusted") { print(AXIsProcessTrusted()); ex
 // MARK: - Output
 
 let outLock = NSLock()
+var shotTimer: Timer?
 func emit(_ d: [String: Any]) {
     guard JSONSerialization.isValidJSONObject(d),
           let data = try? JSONSerialization.data(withJSONObject: d),
@@ -1615,6 +1616,30 @@ func handle(_ line: String) {
         var range: CFRange?
         if let loc = msg["loc"] as? Int, let len = msg["len"] as? Int { range = CFRange(location: loc, length: len) }
         replace(text: text, range: range, word: msg["word"] as? String, id: id)
+    case "shot":
+        // the Mac's own area screenshot (Ctrl+Cmd+Shift+4 copies to the clipboard): no Screen Recording permission needed
+        let path = (msg["path"] as? String) ?? ""
+        let pb = NSPasteboard.general; let start = pb.changeCount
+        guard let src = CGEventSource(stateID: .combinedSessionState),
+              let down = CGEvent(keyboardEventSource: src, virtualKey: 21, keyDown: true),
+              let up = CGEvent(keyboardEventSource: src, virtualKey: 21, keyDown: false) else {
+            emit(["type": "reply", "id": id, "ok": false, "why": "event"]); return }
+        let fl: CGEventFlags = [.maskCommand, .maskShift, .maskControl]
+        down.flags = fl; up.flags = fl
+        down.post(tap: .cghidEventTap); up.post(tap: .cghidEventTap)
+        var ticks = 0
+        shotTimer?.invalidate()
+        shotTimer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { t in
+            ticks += 1
+            if pb.changeCount != start {
+                t.invalidate()
+                var png = pb.data(forType: .png)
+                if png == nil, let tiff = pb.data(forType: .tiff), let rep = NSBitmapImageRep(data: tiff) { png = rep.representation(using: .png, properties: [:]) }
+                if let png = png, (try? png.write(to: URL(fileURLWithPath: path))) != nil {
+                    emit(["type": "reply", "id": id, "ok": true])
+                } else { emit(["type": "reply", "id": id, "ok": false, "why": "noimage"]) }
+            } else if ticks > 480 { t.invalidate(); emit(["type": "reply", "id": id, "ok": false, "why": "timeout"]) }
+        }
     case "copy":
         let pb = NSPasteboard.general; pb.clearContents(); pb.setString((msg["text"] as? String) ?? "", forType: .string)
         emit(["type": "reply", "id": id, "ok": true])
@@ -2200,8 +2225,9 @@ async function grabScreen(){let f=await tmpFile('png');
   let why='';if(plat==='darwin'){
     // the user's normal environment (HOME, TMPDIR) and a folder Mirsal owns; a stripped environment made screencapture quit without saving
     try{const d=`${await D.os.homedir()}/Library/Application Support/Mirsal helper`;await D.fs.mkdir(d,{recursive:true});f=`${d}/shot-${Date.now()}.png`}catch(e){}
-    const t0=Date.now(),r=await D.childProcess.exec(`/usr/sbin/screencapture -i -x "${f}"`,{timeout:180000});
-    why=(r.stderr||'').trim()||(r.code&&Date.now()-t0<1500?`screencapture exit ${r.code}`:'')}
+    let used=false;try{if(WT.ready){used=true;const r=await WT.shot(f);if(!r.ok&&r.why!=='timeout')used=false}}catch(e){used=false}
+    if(!used){const t0=Date.now(),r=await D.childProcess.exec(`/usr/sbin/screencapture -i -x "${f}"`,{timeout:180000});
+      why=(r.stderr||'').trim()||(r.code&&Date.now()-t0<1500?`screencapture exit ${r.code}`:'')}}
   else await ps(`Add-Type -AssemblyName System.Windows.Forms;Add-Type -AssemblyName System.Drawing;[System.Windows.Forms.Clipboard]::Clear();Start-Process 'ms-screenclip:';for($i=0;$i -lt 600;$i++){Start-Sleep -Milliseconds 250;$img=[System.Windows.Forms.Clipboard]::GetImage();if($img){$img.Save('${f}',[System.Drawing.Imaging.ImageFormat]::Png);break}}`,170000);
   if(!(await D.fs.exists(f))){if(why)throw new Error(why);return null}
   const b64=await D.fs.readFile(f,'base64');D.fs.rm(f).catch(()=>{});
@@ -2220,7 +2246,7 @@ async function genGlobal(){if(busy)return;
   const was=S.autocopy;S.autocopy=true;await run();S.autocopy=was;
   if(stKey==='doneC'||stKey==='done'){if(stKey==='done')await nativeCopy(out.value.trim()).catch(()=>{});notify(t('genDone'))}else summon()}
 let shooting=false;
-async function shot(){if(shooting)return;shooting=true;let hid=false;
+async function shot(){shooting=true;let hid=false;
   try{if(!D?.childProcess||(await D.permissions.state('full-access'))!=='granted'){notify(t('needFull'));return}
     if(document.hasFocus()){try{await D.window.hide();hid=true;await sleep(250)}catch(e){}}
     const img=await grabScreen();
@@ -2979,7 +3005,7 @@ async function startPanel(){const src=srcOf('#wtPanelSrc'),ver=hash(src),have=aw
 /* ----- the helper reads the selection through Accessibility ----- */
 const send=(cmd,extra={})=>new Promise(resolve=>{if(!helper)return resolve({ok:false,why:'no-helper'});const id=++seq;waiting.set(id,resolve);
   helper.stdin.write(JSON.stringify({cmd,id,...extra})+'\n').catch(()=>{waiting.delete(id);resolve({ok:false,why:'write'})});
-  setTimeout(()=>{if(waiting.has(id)){waiting.delete(id);resolve({ok:false,why:'timeout'})}},15000)});
+  setTimeout(()=>{if(waiting.has(id)){waiting.delete(id);resolve({ok:false,why:'timeout'})}},extra._wait||15000)});
 const pushConfig=()=>send('config',{allowAll:W.allowAll,allowed:W.allowed,popup:W.popup&&!mir.hold,underlines:W.underlines,copyFallback:W.copyFallback,paused:W.paused});
 let pointerFeed=false;
 const syncPointer=()=>{const want=ui.childElementCount+layer.childElementCount>0;if(want!==pointerFeed){pointerFeed=want;send('pointer',{on:want})}};
@@ -3273,7 +3299,7 @@ function trayItems(){if(!W.on)return[];return[{type:'separator'},{label:t('wtTra
   {label:t('wtO_pause'),type:'checkbox',checked:!!W.paused,click:()=>{W.paused=!W.paused;if(W.paused){closePopup(false);clearLines()}save();pushConfig();paint();paintTray()}},
   {label:t('wtDeep'),enabled:!!errCtx?.text,click:()=>deepCheck()},{label:t('wtTraySet'),click:openSettings}]}
 async function start(){if(!W.on||!can())return;let fa='';try{fa=await D.permissions.state('full-access')}catch(e){}if(fa==='granted')boot();else paint()}
-return{start,paint,key,trayItems,get on(){return W.on}}})();
+return{start,paint,key,trayItems,get on(){return W.on},get ready(){return !!helper&&trusted},shot:path=>send('shot',{path,_wait:125000})}})();
 
 // video downloader: yt-dlp (and ffmpeg for the best quality), kept in Mirsal's own folder
 Object.assign(T.en,{dlT:'Download a video',shotBtn:'Screenshot (⌥⇧X)',shotPerm:'macOS blocked the screenshot. Drag Mirsal (shown in Finder) into Screen Recording and turn it on, then quit and reopen Mirsal',dlBtn:'Download video',dlP:'Paste a link: YouTube, Facebook, X, LinkedIn, Instagram, TikTok…',dlGo:'Download',dlQ:'Quality',dlBest:'Highest',dlMp4:'MP4 (plays everywhere)',dlAudio:'Audio only (MP3)',dlAudioS:'Audio (MP3)',dlMp4S:'H.264, opens in QuickTime, on phones and TVs. Off: the very best picture (can be 4K/VP9).',dlPl:'Whole playlist',dlPlS:'Each video goes in a folder named after the playlist, numbered in order.',dlOf:(i,n)=>`Video ${i} of ${n}`,dlPlDone:(n,f)=>`Done: ${n} videos`+(f?`, ${f} could not be downloaded`:''),dlCk:'Use my Chrome sign-in',dlTo:'Saved to your Downloads folder.',dlPrep:'Getting the downloader ready (once)…',dlFf:'Getting the video joiner ready (once)…',dlStart:'Starting…',dlMerge:'Joining video and sound…',dlDone:'Done',dlShow:'Show in Finder',dlOpen:'Open',dlBad:'Paste a full link that starts with https://',dlFail:'The download did not work:',dlUpd:'Updating the downloader, then trying again…',dlStop:'Stop',dlStopped:'Stopped.',dlNA:'Works in the Mirsal app on your Mac after you allow full access.',dlNeed:'Mirsal needs full access to your Mac to download. Allow it, then try again.',dlNote:'Download only videos you have the right to keep.',dlNet:'Couldn’t download the tools. Check your internet and try again.'});
@@ -3345,7 +3371,7 @@ const DL=(()=>{let home='',dir='',ytdlp='',ffdir='',proc=null,last='',files=[],q
   return{show:()=>{}}})();
 
 // Version number, shown under the page. The list of changes is in CHANGELOG.md.
-const APP_VER='1.45';
+const APP_VER='1.46';
 function paintVer(){$('#verBtn').textContent=(S.ui==='ar'?'مرسال ':'Mirsal ')+'v'+APP_VER}
 // Click the version or the Mirsal name: the list of changes, read from CHANGELOG.md
 async function showLog(){const ol=$('#verList');$('#verH').textContent=(S.ui==='ar'?'مرسال ':'Mirsal ')+'v'+APP_VER;
