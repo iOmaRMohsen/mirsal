@@ -1,5 +1,6 @@
 # Mirsal changelog
 
+- v1.41: Screenshot shortcut is now ⌥⇧X
 - v1.40: Screenshot shortcut is now ⌥⇧S
 - v1.39: Screenshot editor: crop, arrows, boxes, text, steps, highlight, blur, pen and a background
 - v1.38: After an update, one permission dialog instead of several
