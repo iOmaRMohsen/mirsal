@@ -1,5 +1,6 @@
 # Mirsal changelog
 
+- v1.48: Screenshot: the helper presses ⌃⇧⌘4; if macOS blocks that, press it yourself and the editor opens
 - v1.47: Screenshots go through the Mac's own area capture directly; no Screen Recording needed
 - v1.46: Screenshots use the Mac's own area capture through the writing-tools helper, no Screen Recording needed
 - v1.45: Screenshot permission: shows Mirsal in Finder to add to Screen Recording
