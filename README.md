@@ -41,7 +41,7 @@ No servers, no API keys, no account to make. Mirsal is a single HTML file that r
 | 🌐 **Arabic & English** | Reply in either language, or match the email automatically. The whole app switches too. |
 | 🧠 **Remembers people** | Keeps each person's language and tone, and links emails from the same thread. |
 | 🎙️ **Dictation** | Say what you want to reply instead of typing it. |
-| 🖼️ **Screenshot editor** | Grab the screen with **⌥⇧2**, then crop, add arrows, boxes, text, step numbers, highlight or blur, and put it on a clean background. |
+| 🖼️ **Screenshot editor** | Grab the screen with **⌥⇧S**, then crop, add arrows, boxes, text, step numbers, highlight or blur, and put it on a clean background. |
 | 📨 **Outlook in Chrome** | Opens the email you're reading straight into Mirsal. |
 | 🪄 **Writing tools everywhere** | Select text in any Mac app to fix, shorten or rephrase it; names are left alone. |
 | 🕌 **Prayer times** | Live board, iqama steppers, alarms, and the next/previous prayer in the menu bar. |

@@ -2040,7 +2040,7 @@ const KEY='emailwriter.v1';
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}};
 let S=Object.assign({ui:'en',lang:'en',len:'normal',tone:'formal',sig:'',notes:'',samples:'',learn:true,learned:[],autocopy:true,hotkey:'Alt+Shift+M',dictLang:'ar-EG',dictAuto:false,multi:true},store.get());
 S.pr=Object.assign({dur:{fajr:9,dhuhr:8,asr:7,maghrib:6,isha:8,khutbah:20,jumuah:8},adhan:true,iqama:true,before:5,sound:true,tone:'bell',tray:true},S.pr);if(!S.pr.trayOn2){S.pr.tray=true;S.pr.trayOn2=1}S.pr.iq=Object.assign({fajr:25,dhuhr:20,asr:20,maghrib:10,isha:20},S.pr.iq);
-S.hk=Object.assign({open:'Alt+Shift+A',cap:'Alt+Shift+2',gen:'Alt+Shift+3'},S.hk);if(!S.hkA){S.hkA=1;if(S.hk.open==='Alt+Shift+M')S.hk.open='Alt+Shift+A'}
+S.hk=Object.assign({open:'Alt+Shift+A',cap:'Alt+Shift+S',gen:'Alt+Shift+3'},S.hk);if(!S.hkA){S.hkA=1;if(S.hk.open==='Alt+Shift+M')S.hk.open='Alt+Shift+A'}if(!S.hkS){S.hkS=1;if(S.hk.cap==='Alt+Shift+2'&&S.hk.open!=='Alt+Shift+S')S.hk.cap='Alt+Shift+S'}
 const save=()=>store.set(S);
 const mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
 
@@ -3332,7 +3332,7 @@ const DL=(()=>{let home='',dir='',ytdlp='',ffdir='',proc=null,last='',files=[],q
   return{show:()=>{}}})();
 
 // Version number, shown under the page. The list of changes is in CHANGELOG.md.
-const APP_VER='1.39';
+const APP_VER='1.40';
 function paintVer(){$('#verBtn').textContent=(S.ui==='ar'?'مرسال ':'Mirsal ')+'v'+APP_VER}
 // Click the version or the Mirsal name: the list of changes, read from CHANGELOG.md
 async function showLog(){const ol=$('#verList');$('#verH').textContent=(S.ui==='ar'?'مرسال ':'Mirsal ')+'v'+APP_VER;
